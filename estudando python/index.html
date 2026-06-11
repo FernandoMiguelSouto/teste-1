@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fernando Souto | Developer Portfolio</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS E PALETA DE CORES TI */
+        :root {
+            --bg-site: #0b0f19;       /* Fundo dark moderno */
+            --bg-card: #131a26;       /* Fundo dos blocos */
+            --border-card: #1f293d;   /* Bordas sutis */
+            --accent: #ef4444;        /* Vermelho vivo para destaques */
+            --text-main: #f8fafc;     /* Texto claro principal */
+            --text-sub: #94a3b8;      /* Texto secundário */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .portfolio-wrapper {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* CARD DE PERFIL (HEADER) */
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--accent), #b91c1c);
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .profile-card h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-card .tagline {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        .profile-card .bio {
+            color: var(--text-sub);
+            font-size: 15px;
+            max-width: 550px;
+            margin: 15px auto 0 auto;
+        }
+
+        /* GRID DE CONTATOS E HORÁRIOS RESPONSIVO */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARDS PADRÃO */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 10px;
+        }
+
+        /* COMPONENTES INTERNOS */
+        .contact-list p {
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+
+        .contact-list strong {
+            color: var(--text-main);
+        }
+
+        .education-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline-item {
+            border-left: 2px solid var(--border-card);
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: -5px;
+            top: 8px;
+        }
+
+        .timeline-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        /* TAGS DE HABILIDADES */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-badge {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #334155;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent);
+            background: #1f2433;
+        }
+
+        /* AJUSTES ADICIONAIS PARA TELAS PEQUENAS (CELULAR) */
+        @media (max-width: 600px) {
+            body { padding: 20px 12px; }
+            .profile-card { padding: 30px 20px; }
+            .profile-card h1 { font-size: 24px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-wrapper">
+        
+        <header class="profile-card">
+            <div class="avatar">FS</div>
+            <h1>Fernando Souto</h1>
+            <div class="tagline">Análise e Desenvolvimento de Sistemas</div>
+            <p class="bio">
+                Desenvolvedor em formação focado em tecnologia da informação. 
+                Em busca de oportunidades para aplicar conhecimentos práticos de programação, 
+                sistemas e suporte técnico.
+            </p>
+        </header>
+
+        <div class="info-grid">
+            <section class="card">
+                <h2><span>📍</span> Contato</h2>
+                <div class="contact-list">
+                    <p><strong>Cidade:</strong> Ribeirão Preto - SP</p>
+                    <p><strong>Telefone:</strong> (16) 99787-6914</p>
+                    <p><strong>E-mail:</strong> soutzsites@gmail.com</p>
+                    <p><strong>Redes:</strong> @soutzz</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><span>⏱️</span> Disponibilidade Horária</h2>
+                <div class="contact-list">
+                    <p><strong>Livre:</strong> 00:00 às 18:00</p>
+                    <p><strong>Indisponível:</strong> 19:00 às 22:30</p>
+                    <p><em>Motivo: Cursando Ensino Superior no período noturno.</em></p>
+                </div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2><span>🎓</span> Formação Acadêmica</h2>
+            <div class="education-timeline">
+                <div class="timeline-item">
+                    <h4>Análise de Sistemas</h4>
+                    <p>Centro Universitário Moura Lacerda — Cursando (Noturno)</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Técnico em Tecnologia da Informação</h4>
+                    <p>Senac Ribeirão Preto</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Ensino Médio Concluído</h4>
+                    <p>E.E. Otoniel Mota</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><span>🛠️</span> Conhecimentos e Competências</h2>
+            <div class="skills-container">
+                <span class="skill-badge">Linguagens de Programação</span>
+                <span class="skill-badge">Lógica de Desenvolvimento</span>
+                <span class="skill-badge">Hardware & Manutenção Básica</span>
+                <span class="skill-badge">Sistemas Operacionais & Internet</span>
+                <span class="skill-badge">Comunicação Eficiente</span>
+                <span class="skill-badge">Pontualidade e Compromisso</span>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
